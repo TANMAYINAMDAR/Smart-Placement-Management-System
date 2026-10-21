@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - Smart Placement</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header class="app-header">
+    <a href="index.html" class="brand-container">
+        <div class="brand-icon">SP</div>
+        <div class="brand-text">
+            <h1>Smart Placement</h1>
+            <span>Candidate Portal</span>
+        </div>
+    </a>
+    <nav class="main-nav">
+        <a href="student-dashboard.html" class="active">Dashboard</a>
+        <div id="user-nav-placeholder"></div>
+    </nav>
+</header>
+
+<main class="container">
+    <!-- Student Profile Header Card -->
+    <div style="background:white; border:1px solid var(--border); border-radius:var(--radius-lg); padding:1.5rem 2rem; box-shadow:var(--shadow-sm); margin-bottom:2rem; display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:1.5rem;">
+        <div>
+            <div style="display:flex; align-items:center; gap:0.75rem; margin-bottom:0.4rem;">
+                <h2 id="studentName" style="font-size:1.6rem; font-weight:800;">Student Name</h2>
+                <span id="studentStatusBadge" class="badge badge-info">Status</span>
+            </div>
+            <div style="font-size:0.88rem; color:var(--text-muted); display:flex; gap:1.25rem; flex-wrap:wrap; margin-bottom:0.75rem;">
+                <span>🎓 Branch: <strong id="studentBranch" style="color:var(--text-main);">Computer Science</strong></span>
+                <span>📋 Roll No: <strong id="studentRoll" style="color:var(--text-main);">CS202201</strong></span>
+                <span>⭐ CGPA: <strong id="studentCgpa" style="color:var(--text-main); font-size:1rem; color:var(--primary);">8.5</strong></span>
+            </div>
+            <div>
+                <span style="font-size:0.78rem; font-weight:600; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.04em;">My Skills Profile:</span>
+                <div id="studentSkillsContainer" class="skills-wrap" style="margin-top:0.35rem;"></div>
+            </div>
+        </div>
+        <div style="text-align:right;">
+            <button onclick="alert('Profile details are synchronized with campus database records.')" class="btn btn-secondary btn-sm">Verified Profile ✓</button>
+        </div>
+    </div>
+
+    <!-- Quick Stats -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-header">
+                <span class="stat-title">Matching Jobs</span>
+            </div>
+            <div class="stat-value" id="statTotalJobs">0</div>
+            <div class="stat-sub">Live positions available</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-header">
+                <span class="stat-title">Fully Eligible</span>
+            </div>
+            <div class="stat-value" id="statEligibleJobs" style="color:var(--success);">0</div>
+            <div class="stat-sub">Meet CGPA, branch & skills</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-header">
+                <span class="stat-title">Applications</span>
+            </div>
+            <div class="stat-value" id="statTotalApplications">0</div>
+            <div class="stat-sub">Active submissions</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-header">
+                <span class="stat-title">Scheduled Interviews</span>
+            </div>
+            <div class="stat-value" id="statTotalInterviews" style="color:var(--primary);">0</div>
+            <div class="stat-sub">Virtual or on-campus rounds</div>
+        </div>
+    </div>
+
+    <!-- Tabs Navigation -->
+    <div class="tabs-nav">
+        <button class="tab-btn active" data-tab="tab-jobs">🎯 Job Matches & Opportunities</button>
+        <button class="tab-btn" data-tab="tab-applications">📑 My Application Pipeline</button>
+        <button class="tab-btn" data-tab="tab-tests">📝 Online Skill Assessments</button>
+        <button class="tab-btn" data-tab="tab-interviews">📅 Scheduled Interviews</button>
+    </div>
+
+    <!-- TAB 1: Recommended Jobs -->
+    <section id="tab-jobs" class="tab-content active">
+        <div class="action-bar">
+            <div class="search-input-group">
+                <input type="text" id="jobSearchInput" placeholder="Search by title, company, or skills..." oninput="filterJobs()">
+            </div>
+            <div style="display:flex; gap:0.75rem; align-items:center;">
+                <label style="font-size:0.85rem; font-weight:600; color:var(--text-muted);">Branch Filter:</label>
+                <select id="jobBranchFilter" class="filter-select" onchange="filterJobs()">
+                    <option value="ALL">All Departments</option>
+                    <option value="Computer Science">Computer Science</option>
+                    <option value="Information Technology">Information Technology</option>
+                    <option value="Electronics">Electronics & Communication</option>
+                    <option value="Mechanical">Mechanical Engineering</option>
+                </select>
+            </div>
+        </div>
+
+        <div id="jobListContainer" class="cards-grid">
+            <p class="text-muted">Loading recommendations...</p>
+        </div>
+    </section>
+
+    <!-- TAB 2: Applications Pipeline -->
+    <section id="tab-applications" class="tab-content">
+        <h3 style="font-size:1.2rem; font-weight:800; margin-bottom:1rem;">Your Placement Applications</h3>
+        <div id="myApplicationsContainer">
+            <p class="text-muted">Loading your application records...</p>
+        </div>
+    </section>
+
+    <!-- TAB 3: Online Assessments -->
+    <section id="tab-tests" class="tab-content">
+        <div style="margin-bottom:1.5rem;">
+            <h3 style="font-size:1.2rem; font-weight:800;">Technical & Aptitude Assessment Center</h3>
+            <p style="font-size:0.85rem; color:var(--text-muted);">Complete campus screening quizzes to prove your technical depth and advance your applications.</p>
+        </div>
+        <div id="availableTestsContainer" class="cards-grid">
+            <p class="text-muted">Loading assessments...</p>
+        </div>
+    </section>
+
+    <!-- TAB 4: Interviews -->
+    <section id="tab-interviews" class="tab-content">
+        <h3 style="font-size:1.2rem; font-weight:800; margin-bottom:1rem;">Upcoming Interview Rounds</h3>
+        <div id="myInterviewsContainer">
+            <p class="text-muted">Loading interview schedules...</p>
+        </div>
+    </section>
+</main>
+
+<!-- Modal: Eligibility Breakdown -->
+<div id="eligibilityModal" class="modal-overlay">
+    <div class="modal-box">
+        <div class="modal-header">
+            <h3 id="modalJobTitle">Eligibility Screening Report</h3>
+            <button class="close-btn" onclick="App.closeModal('eligibilityModal')">&times;</button>
+        </div>
+        <div id="eligibilityModalBody" class="modal-body">
+            <!-- Dynamic screening details populated here -->
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-secondary btn-sm" onclick="App.closeModal('eligibilityModal')">Close</button>
+        </div>
+    </div>
+</div>
+
+<!-- Modal: Take Test Assessment -->
+<div id="testTakingModal" class="modal-overlay">
+    <div class="modal-box" style="max-width: 700px;">
+        <div class="modal-header">
+            <h3 id="testModalTitle">Online Assessment</h3>
+            <button class="close-btn" onclick="App.closeModal('testTakingModal')">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div id="testFormView">
+                <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:1rem;">
+                    Please answer all questions below and click submit to evaluate your score instantly:
+                </p>
+                <div id="testQuestionsContainer"></div>
+                <div style="text-align:right; margin-top:1.5rem;">
+                    <button onclick="submitCurrentTest()" class="btn btn-primary">Submit Test Answers</button>
+                </div>
+            </div>
+            <div id="testResultView" style="display:none;">
+                <!-- Instant grading & explanation view -->
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-secondary btn-sm" onclick="App.closeModal('testTakingModal')">Close Assessment</button>
+        </div>
+    </div>
+</div>
+
+<footer class="app-footer">
+    <p>Smart Placement Management System &bull; Java Spring Boot &bull; MySQL &bull; REST APIs</p>
+</footer>
+
+<script src="js/app.js"></script>
+<script src="js/student.js"></script>
+</body>
+</html>

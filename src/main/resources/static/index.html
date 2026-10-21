@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Placement Management System</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header class="app-header">
+    <a href="index.html" class="brand-container">
+        <div class="brand-icon">SP</div>
+        <div class="brand-text">
+            <h1>Smart Placement</h1>
+            <span>Campus Recruitment & Matching Engine</span>
+        </div>
+    </a>
+    <nav class="main-nav">
+        <a href="index.html" class="active">Home</a>
+        <a href="#features">Features</a>
+        <a href="#jobs">Job Openings</a>
+        <div id="user-nav-placeholder">
+            <a href="login.html" class="btn btn-primary btn-sm">Sign In</a>
+        </div>
+    </nav>
+</header>
+
+<main class="container">
+    <section class="hero-banner">
+        <h2>Smart Campus Recruitment & Placement Platform</h2>
+        <p>
+            Automated eligibility screening, intelligent job-matching algorithms, online assessments, and end-to-end recruitment workflows connecting students, recruiters, and placement administrators.
+        </p>
+        <div style="display: flex; gap: 1rem; margin-top: 1.5rem; flex-wrap: wrap;">
+            <a href="login.html" class="btn btn-primary" style="background:white; color:var(--primary); font-weight:700;">Access Portal</a>
+            <a href="register.html" class="btn btn-secondary" style="background:rgba(255,255,255,0.15); color:white; border-color:rgba(255,255,255,0.3);">Register as Student / Recruiter</a>
+        </div>
+    </section>
+
+    <!-- Role Portals Grid -->
+    <section style="margin-bottom: 2.5rem;">
+        <h3 style="font-size: 1.35rem; font-weight: 800; margin-bottom: 1.25rem;">Role-Based Recruitment Portals</h3>
+        <div class="cards-grid">
+            <div class="job-card">
+                <div>
+                    <div class="stat-header">
+                        <span class="role-tag" style="background: #4f46e5;">STUDENT PORTAL</span>
+                    </div>
+                    <h3 class="job-title" style="margin-top:0.5rem;">For Students</h3>
+                    <p class="job-desc" style="margin-top:0.4rem;">
+                        Build your candidate profile, view job recommendations ranked by skill matching percentage, run automated eligibility checks, take online tests, and track interview status in real-time.
+                    </p>
+                </div>
+                <div class="job-footer">
+                    <a href="login.html" class="btn btn-primary btn-sm" onclick="localStorage.setItem('preselect_role', 'STUDENT')">Enter Student Portal →</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="stat-header">
+                        <span class="role-tag" style="background: #0ea5e9;">RECRUITER PORTAL</span>
+                    </div>
+                    <h3 class="job-title" style="margin-top:0.5rem;">For Corporate Recruiters</h3>
+                    <p class="job-desc" style="margin-top:0.4rem;">
+                        Post customized job requisitions specifying minimum CGPA, branches, and skill criteria. Screen ranked applicants, shortlist profiles, schedule technical assessments and virtual interviews.
+                    </p>
+                </div>
+                <div class="job-footer">
+                    <a href="login.html" class="btn btn-secondary btn-sm" onclick="localStorage.setItem('preselect_role', 'RECRUITER')">Enter Recruiter Portal →</a>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div>
+                    <div class="stat-header">
+                        <span class="role-tag" style="background: #10b981;">ADMINISTRATOR TPO</span>
+                    </div>
+                    <h3 class="job-title" style="margin-top:0.5rem;">For Placement Officers (TPO)</h3>
+                    <p class="job-desc" style="margin-top:0.4rem;">
+                        Real-time placement analytics, branch-wise hiring percentages, average package metrics, student directory management, company oversight, and automated reporting.
+                    </p>
+                </div>
+                <div class="job-footer">
+                    <a href="login.html" class="btn btn-secondary btn-sm" onclick="localStorage.setItem('preselect_role', 'ADMIN')">Enter Admin Dashboard →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Placement Platform Metrics -->
+    <section class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-header">
+                <span class="stat-title">Placement Rate</span>
+            </div>
+            <div class="stat-value" id="pubPlacementRate">78.5%</div>
+            <div class="stat-sub">Graduating Batch of 2026</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-header">
+                <span class="stat-title">Highest Package</span>
+            </div>
+            <div class="stat-value" id="pubHighestPackage">24.5 LPA</div>
+            <div class="stat-sub">Google Software Engineer</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-header">
+                <span class="stat-title">Active Companies</span>
+            </div>
+            <div class="stat-value" id="pubCompanyCount">15+</div>
+            <div class="stat-sub">Tech, Cloud & Consulting</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-header">
+                <span class="stat-title">Average Package</span>
+            </div>
+            <div class="stat-value" id="pubAvgPackage">12.8 LPA</div>
+            <div class="stat-sub">Campus Median</div>
+        </div>
+    </section>
+
+    <!-- Featured Live Jobs -->
+    <section id="jobs" style="margin-bottom: 2.5rem;">
+        <div class="action-bar">
+            <div>
+                <h3 style="font-size: 1.35rem; font-weight: 800;">Featured Campus Job Openings</h3>
+                <p style="font-size:0.85rem; color:var(--text-muted);">Current openings actively recruiting from our campus</p>
+            </div>
+            <a href="login.html" class="btn btn-secondary btn-sm">Sign In to Apply</a>
+        </div>
+        <div class="cards-grid" id="publicJobsContainer">
+            <p class="text-muted">Loading live opportunities...</p>
+        </div>
+    </section>
+</main>
+
+<footer class="app-footer">
+    <p>Smart Placement Management System &bull; Java Spring Boot &bull; MySQL &bull; REST APIs &bull; JavaScript</p>
+</footer>
+
+<script src="js/app.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', async () => {
+        App.setupHeader();
+        try {
+            // Load live stats
+            const statsRes = await fetch('/api/admin/stats');
+            if (statsRes.ok) {
+                const s = await statsRes.json();
+                document.getElementById('pubPlacementRate').innerText = `${s.placementRate}%`;
+                document.getElementById('pubHighestPackage').innerText = `${s.highestPackage} LPA`;
+                document.getElementById('pubAvgPackage').innerText = `${s.averagePackage} LPA`;
+                document.getElementById('pubCompanyCount').innerText = `${s.totalCompanies}+`;
+            }
+
+            // Load public jobs
+            const jobsRes = await fetch('/api/jobs');
+            if (jobsRes.ok) {
+                const jobs = await jobsRes.json();
+                const container = document.getElementById('publicJobsContainer');
+                if (jobs.length === 0) {
+                    container.innerHTML = '<p class="text-muted">No open jobs currently available.</p>';
+                } else {
+                    container.innerHTML = jobs.slice(0, 6).map(j => `
+                        <div class="job-card">
+                            <div>
+                                <div class="job-header">
+                                    <div>
+                                        <h3 class="job-title">${j.title}</h3>
+                                        <div class="company-name">${j.company ? j.company.name : 'Enterprise'}</div>
+                                    </div>
+                                    <span class="badge badge-info">${j.jobType}</span>
+                                </div>
+                                <div class="job-meta">
+                                    <span>📍 ${j.location || 'India'}</span>
+                                    <span>💰 ${j.salary ? j.salary + ' LPA' : 'Competitive'}</span>
+                                    <span>🎓 Min CGPA: ${j.minimumCgpa}</span>
+                                </div>
+                                <p class="job-desc">${j.description}</p>
+                                <div class="skills-wrap">
+                                    ${(j.requiredSkills || '').split(',').map(s => `<span class="skill-chip">${s.trim()}</span>`).join('')}
+                                </div>
+                            </div>
+                            <div class="job-footer">
+                                <span style="font-size:0.75rem; color:var(--text-muted);">Deadline: ${j.applicationDeadline || 'Open'}</span>
+                                <a href="login.html" class="btn btn-primary btn-sm">Sign In to Apply</a>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+            }
+        } catch (e) {
+            console.error(e);
+        }
+    });
+</script>
+</body>
+</html>

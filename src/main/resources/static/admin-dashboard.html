@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Placement Administrator Dashboard - Smart Placement</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header class="app-header">
+    <a href="index.html" class="brand-container">
+        <div class="brand-icon">SP</div>
+        <div class="brand-text">
+            <h1>Smart Placement</h1>
+            <span>Placement Office (TPO) Administration</span>
+        </div>
+    </a>
+    <nav class="main-nav">
+        <a href="admin-dashboard.html" class="active">Dashboard</a>
+        <div id="user-nav-placeholder"></div>
+    </nav>
+</header>
+
+<main class="container">
+    <!-- Top Action Bar -->
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; margin-bottom:1.5rem;">
+        <div>
+            <h2 style="font-size:1.6rem; font-weight:800;">Training & Placement Analytics</h2>
+            <p style="font-size:0.85rem; color:var(--text-muted);">Real-time monitoring of campus recruitment drives, student eligibility, and company engagements.</p>
+        </div>
+        <div>
+            <button onclick="resetSampleData()" class="btn btn-secondary btn-sm" title="Re-populate rich mock datasets">
+                🔄 Re-Seed / Restore Sample Data
+            </button>
+        </div>
+    </div>
+
+    <!-- KPI Metric Cards Grid -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-header">
+                <span class="stat-title">Total Students</span>
+            </div>
+            <div class="stat-value" id="statTotalStudents">0</div>
+            <div class="stat-sub" id="statPlacedCount">0 Placed</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-header">
+                <span class="stat-title">Placement Rate</span>
+            </div>
+            <div class="stat-value" id="statPlacementRate" style="color:var(--success);">0%</div>
+            <div class="stat-sub">Batch of 2026</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-header">
+                <span class="stat-title">Average Package</span>
+            </div>
+            <div class="stat-value" id="statAvgPackage" style="color:var(--primary);">0 LPA</div>
+            <div class="stat-sub">Across placed candidates</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-header">
+                <span class="stat-title">Highest Package</span>
+            </div>
+            <div class="stat-value" id="statHighestPackage" style="color:var(--warning);">0 LPA</div>
+            <div class="stat-sub">Top offer on campus</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-header">
+                <span class="stat-title">Partner Companies</span>
+            </div>
+            <div class="stat-value" id="statTotalCompanies">0</div>
+            <div class="stat-sub">Registered recruiters</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-header">
+                <span class="stat-title">Active Job Roles</span>
+            </div>
+            <div class="stat-value" id="statActiveJobs">0</div>
+            <div class="stat-sub">Live job requisitions</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-header">
+                <span class="stat-title">Total Applications</span>
+            </div>
+            <div class="stat-value" id="statTotalApplications">0</div>
+            <div class="stat-sub">Submitted candidates</div>
+        </div>
+    </div>
+
+    <!-- Tabs Navigation -->
+    <div class="tabs-nav">
+        <button class="tab-btn active" data-tab="tab-overview">📊 Branch-Wise Placement Stats</button>
+        <button class="tab-btn" data-tab="tab-students">🎓 Student Placement Directory</button>
+        <button class="tab-btn" data-tab="tab-companies">🏢 Corporate Partners & Jobs</button>
+    </div>
+
+    <!-- TAB 1: Branch Analytics -->
+    <section id="tab-overview" class="tab-content active">
+        <h3 style="font-size:1.2rem; font-weight:800; margin-bottom:1rem;">Department Placement Performance</h3>
+        <div id="branchStatsContainer" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); gap:1.25rem;">
+            <p class="text-muted">Loading department metrics...</p>
+        </div>
+    </section>
+
+    <!-- TAB 2: Student Directory -->
+    <section id="tab-students" class="tab-content">
+        <div class="action-bar">
+            <div class="search-input-group">
+                <input type="text" id="studentSearch" placeholder="Search by student name, roll number, or skills..." oninput="filterStudentDirectory()">
+            </div>
+            <div style="display:flex; gap:0.75rem; align-items:center; flex-wrap:wrap;">
+                <select id="studentBranchFilter" class="filter-select" onchange="filterStudentDirectory()">
+                    <option value="ALL">All Branches</option>
+                    <option value="Computer Science">Computer Science</option>
+                    <option value="Information Technology">Information Technology</option>
+                    <option value="Electronics & Communication">Electronics & Communication</option>
+                    <option value="Mechanical Engineering">Mechanical Engineering</option>
+                </select>
+                <select id="studentStatusFilter" class="filter-select" onchange="filterStudentDirectory()">
+                    <option value="ALL">All Placement Statuses</option>
+                    <option value="PLACED">Placed Candidates</option>
+                    <option value="IN_PROCESS">In Process</option>
+                    <option value="NOT_PLACED">Open / Not Placed</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Candidate Profile</th>
+                        <th>Roll Number</th>
+                        <th>Branch</th>
+                        <th>CGPA</th>
+                        <th>Key Skills</th>
+                        <th>Placement Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="studentTableBody">
+                    <tr><td colspan="7" class="text-muted" style="text-align:center; padding:2rem;">Loading student records...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- TAB 3: Companies & Openings -->
+    <section id="tab-companies" class="tab-content">
+        <h3 style="font-size:1.2rem; font-weight:800; margin-bottom:1rem;">Registered Corporate Partners</h3>
+        <div class="table-container" style="margin-bottom:2rem;">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Company Name</th>
+                        <th>Industry Sector</th>
+                        <th>Location</th>
+                        <th>Recruiter Contact</th>
+                        <th>Website</th>
+                    </tr>
+                </thead>
+                <tbody id="companiesTableBody">
+                    <tr><td colspan="5" class="text-muted" style="text-align:center; padding:2rem;">Loading companies...</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h3 style="font-size:1.2rem; font-weight:800; margin-bottom:1rem;">Live Job Postings</h3>
+        <div class="table-container">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Job Title</th>
+                        <th>Company</th>
+                        <th>Package</th>
+                        <th>Min CGPA</th>
+                        <th>Eligible Branches</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="allJobsTableBody">
+                    <tr><td colspan="6" class="text-muted" style="text-align:center; padding:2rem;">Loading jobs...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+
+<footer class="app-footer">
+    <p>Smart Placement Management System &bull; Java Spring Boot &bull; MySQL &bull; REST APIs</p>
+</footer>
+
+<script src="js/app.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recruiter Dashboard - Smart Placement</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header class="app-header">
+    <a href="index.html" class="brand-container">
+        <div class="brand-icon">SP</div>
+        <div class="brand-text">
+            <h1>Smart Placement</h1>
+            <span>Corporate Recruiter Hub</span>
+        </div>
+    </a>
+    <nav class="main-nav">
+        <a href="recruiter-dashboard.html" class="active">Dashboard</a>
+        <div id="user-nav-placeholder"></div>
+    </nav>
+</header>
+
+<main class="container">
+    <!-- Company Profile Header Banner -->
+    <div style="background:white; border:1px solid var(--border); border-radius:var(--radius-lg); padding:1.5rem 2rem; box-shadow:var(--shadow-sm); margin-bottom:2rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
+        <div>
+            <div style="display:flex; align-items:center; gap:0.6rem; margin-bottom:0.25rem;">
+                <h2 id="companyNameDisplay" style="font-size:1.6rem; font-weight:800;">Company Name</h2>
+                <span class="badge badge-success">Verified Employer</span>
+            </div>
+            <p id="companyMetaDisplay" style="font-size:0.88rem; color:var(--text-muted);">Industry &bull; Location</p>
+        </div>
+        <div>
+            <button onclick="App.openModal('postJobModal')" class="btn btn-primary">
+                + Post New Job Opening
+            </button>
+        </div>
+    </div>
+
+    <!-- Quick Stats Grid -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-header">
+                <span class="stat-title">Active Job Requisitions</span>
+            </div>
+            <div class="stat-value" id="statActiveJobs">0</div>
+            <div class="stat-sub">Live opportunities</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-header">
+                <span class="stat-title">Total Applicants</span>
+            </div>
+            <div class="stat-value" id="statTotalApplicants" style="color:var(--primary);">0</div>
+            <div class="stat-sub">Screened candidates</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-header">
+                <span class="stat-title">Interviews Scheduled</span>
+            </div>
+            <div class="stat-value" id="statScheduledInterviews" style="color:var(--secondary);">0</div>
+            <div class="stat-sub">Virtual or technical rounds</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-header">
+                <span class="stat-title">Automated Screening</span>
+            </div>
+            <div class="stat-value" style="color:var(--success);">Active</div>
+            <div class="stat-sub">CGPA, Branch & Skills Engine</div>
+        </div>
+    </div>
+
+    <!-- Tabs Navigation -->
+    <div class="tabs-nav">
+        <button class="tab-btn active" data-tab="tab-applicants">👥 Applicant Screening & Pipeline</button>
+        <button class="tab-btn" data-tab="tab-jobs">💼 My Job Postings</button>
+        <button class="tab-btn" data-tab="tab-interviews">📅 Interviews & Hiring Decisions</button>
+    </div>
+
+    <!-- TAB 1: Applicant Review & Screening -->
+    <section id="tab-applicants" class="tab-content active">
+        <div class="action-bar">
+            <div class="search-input-group">
+                <input type="text" id="applicantSearch" placeholder="Search candidate by name, branch, or skill..." oninput="filterApplicants()">
+            </div>
+            <div style="display:flex; gap:1rem; align-items:center; flex-wrap:wrap;">
+                <select id="applicantJobFilter" class="filter-select" onchange="filterApplicants()">
+                    <option value="ALL">All Company Positions</option>
+                </select>
+                <label style="font-size:0.85rem; font-weight:600; cursor:pointer; display:flex; align-items:center; gap:0.35rem;">
+                    <input type="checkbox" id="filterEligibleOnly" onchange="filterApplicants()">
+                    Show Eligible Only
+                </label>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Candidate Profile</th>
+                        <th>Job Position</th>
+                        <th>Academic Record</th>
+                        <th>Match & Eligibility</th>
+                        <th>Skills</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="applicantsTableBody">
+                    <tr><td colspan="7" class="text-muted" style="text-align:center; padding:2rem;">Loading candidates...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- TAB 2: My Job Postings -->
+    <section id="tab-jobs" class="tab-content">
+        <div class="action-bar">
+            <h3 style="font-size:1.2rem; font-weight:800;">Manage Active Requisitions</h3>
+            <button onclick="App.openModal('postJobModal')" class="btn btn-primary btn-sm">+ Post Requisition</button>
+        </div>
+
+        <div class="table-container">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Role Title</th>
+                        <th>Type</th>
+                        <th>Compensation</th>
+                        <th>Min CGPA</th>
+                        <th>Required Skills</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="jobsTableBody">
+                    <tr><td colspan="7" class="text-muted" style="text-align:center; padding:2rem;">Loading job postings...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- TAB 3: Interviews & Decisions -->
+    <section id="tab-interviews" class="tab-content">
+        <h3 style="font-size:1.2rem; font-weight:800; margin-bottom:1rem;">Recruitment Rounds & Hiring Outcomes</h3>
+        <div id="recruiterInterviewsContainer">
+            <p class="text-muted">Loading scheduled interviews...</p>
+        </div>
+    </section>
+</main>
+
+<!-- Modal: Post New Job Opening -->
+<div id="postJobModal" class="modal-overlay">
+    <div class="modal-box" style="max-width: 650px;">
+        <div class="modal-header">
+            <h3>Create Job Opening</h3>
+            <button class="close-btn" onclick="App.closeModal('postJobModal')">&times;</button>
+        </div>
+        <form id="postJobForm">
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="jobTitle">Job Title *</label>
+                    <input type="text" id="jobTitle" class="form-control" placeholder="e.g. Backend Software Development Engineer" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="jobType">Employment Type</label>
+                        <select id="jobType" class="form-control">
+                            <option value="FULL_TIME">Full-time Regular</option>
+                            <option value="INTERNSHIP">Internship</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="jobSalary">Annual Package / Stipend (in LPA) *</label>
+                        <input type="number" step="0.1" id="jobSalary" class="form-control" placeholder="e.g. 18.5" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="jobMinCgpa">Minimum CGPA Requirement *</label>
+                        <input type="number" step="0.1" min="0" max="10" id="jobMinCgpa" class="form-control" value="7.0" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="jobLocation">Work Location</label>
+                        <input type="text" id="jobLocation" class="form-control" placeholder="e.g. Bangalore, India" value="Bangalore, India">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="jobEligibleBranches">Eligible Branches (comma separated) *</label>
+                    <input type="text" id="jobEligibleBranches" class="form-control" placeholder="e.g. Computer Science, Information Technology, Electronics" value="Computer Science, Information Technology">
+                    <small style="color:var(--text-muted); font-size:0.75rem;">Tip: Use 'All Branches' to open for all engineering disciplines.</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="jobRequiredSkills">Required Skills for AI Matching (comma separated) *</label>
+                    <input type="text" id="jobRequiredSkills" class="form-control" placeholder="e.g. Java, Spring Boot, MySQL, REST API, Docker" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="jobDeadline">Application Deadline</label>
+                        <input type="date" id="jobDeadline" class="form-control">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="jobDescription">Job Description & Responsibilities</label>
+                    <textarea id="jobDescription" class="form-control" rows="3" placeholder="Provide responsibilities, expectations, and team context..."></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary btn-sm" onclick="App.closeModal('postJobModal')">Cancel</button>
+                <button type="submit" class="btn btn-primary btn-sm">Publish Job</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Modal: Ranked Applicants for Job -->
+<div id="rankedApplicantsModal" class="modal-overlay">
+    <div class="modal-box" style="max-width: 720px;">
+        <div class="modal-header">
+            <h3>AI Ranked Candidate Leaderboard</h3>
+            <button class="close-btn" onclick="App.closeModal('rankedApplicantsModal')">&times;</button>
+        </div>
+        <div id="rankedApplicantsModalBody" class="modal-body"></div>
+        <div class="modal-footer">
+            <button class="btn btn-secondary btn-sm" onclick="App.closeModal('rankedApplicantsModal')">Close</button>
+        </div>
+    </div>
+</div>
+
+<!-- Modal: Schedule Interview -->
+<div id="scheduleInterviewModal" class="modal-overlay">
+    <div class="modal-box">
+        <div class="modal-header">
+            <h3>Schedule Candidate Interview</h3>
+            <button class="close-btn" onclick="App.closeModal('scheduleInterviewModal')">&times;</button>
+        </div>
+        <form id="scheduleInterviewForm">
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="interviewRound">Interview Round Name *</label>
+                    <select id="interviewRound" class="form-control">
+                        <option value="Technical Round 1 - Problem Solving">Technical Round 1 - Problem Solving</option>
+                        <option value="Technical Round 2 - System Architecture">Technical Round 2 - System Architecture</option>
+                        <option value="Managerial & Behavioral Round">Managerial & Behavioral Round</option>
+                        <option value="HR & Leadership Interview">HR & Leadership Interview</option>
+                    </select>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="interviewDate">Interview Date *</label>
+                        <input type="date" id="interviewDate" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="interviewTime">Time *</label>
+                        <input type="time" id="interviewTime" class="form-control" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="interviewMode">Mode</label>
+                        <select id="interviewMode" class="form-control">
+                            <option value="ONLINE">Virtual (Google Meet / Teams)</option>
+                            <option value="IN_PERSON">In-Person Campus Interview</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="interviewerName">Interviewer / Panel Name</label>
+                        <input type="text" id="interviewerName" class="form-control" placeholder="e.g. Siddharth Roy (Lead Engineer)">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="meetingLink">Meeting URL or Venue Room</label>
+                    <input type="text" id="meetingLink" class="form-control" placeholder="https://meet.google.com/xyz-abc-def">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary btn-sm" onclick="App.closeModal('scheduleInterviewModal')">Cancel</button>
+                <button type="submit" class="btn btn-primary btn-sm">Confirm & Schedule</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Modal: Interview Outcome & Hiring Decision -->
+<div id="interviewDecisionModal" class="modal-overlay">
+    <div class="modal-box">
+        <div class="modal-header">
+            <h3>Record Hiring Decision</h3>
+            <button class="close-btn" onclick="App.closeModal('interviewDecisionModal')">&times;</button>
+        </div>
+        <form id="interviewDecisionForm">
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="decisionResult">Candidate Hiring Decision *</label>
+                    <select id="decisionResult" class="form-control" required>
+                        <option value="SELECTED">SELECTED / OFFER EXTENDED (Mark Candidate as Placed)</option>
+                        <option value="REJECTED">NOT SELECTED / REJECTED</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="decisionFeedback">Interview Feedback & Evaluation Remarks *</label>
+                    <textarea id="decisionFeedback" class="form-control" rows="4" placeholder="Detail the candidate's technical strengths, problem solving capability, and hiring rationale..." required></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary btn-sm" onclick="App.closeModal('interviewDecisionModal')">Cancel</button>
+                <button type="submit" class="btn btn-primary btn-sm">Submit Decision</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<footer class="app-footer">
+    <p>Smart Placement Management System &bull; Java Spring Boot &bull; MySQL &bull; REST APIs</p>
+</footer>
+
+<script src="js/app.js"></script>
+<script src="js/recruiter.js"></script>
+</body>
+</html>
