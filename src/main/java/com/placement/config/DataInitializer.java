@@ -12,6 +12,8 @@ import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
+import org.springframework.security.crypto.password.PasswordEncoder;
+
 
 @Component
 public class DataInitializer implements CommandLineRunner {
@@ -42,11 +44,15 @@ public class DataInitializer implements CommandLineRunner {
 
     @Autowired
     private InterviewRepository interviewRepository;
+    @Autowired
+    private PasswordEncoder passwordEncoder;
 
     @Override
     public void run(String... args) throws Exception {
-        if (jobRepository.count() == 0) {
+        if (userRepository.count() == 0 && jobRepository.count() == 0) {
             seedData();
+        } else {
+            System.out.println(">>> Existing database detected. Skipping sample data initialization.");
         }
     }
 
@@ -65,20 +71,92 @@ public class DataInitializer implements CommandLineRunner {
 
         System.out.println(">>> Seeding Smart Placement Management System sample data...");
 
-        // 1. Create Users
-        User admin = new User("Dr. Ramesh Sharma (TPO)", "admin@placement.edu", "admin123", "ADMIN", "+91 98765 43210");
-        User recGoogle = new User("Siddharth Roy (Google Talent Lead)", "google.recruiter@google.com", "recruiter123", "RECRUITER", "+91 98111 22334");
-        User recMsft = new User("Kavita Mehta (Microsoft Recruiting)", "microsoft.recruiter@microsoft.com", "recruiter123", "RECRUITER", "+91 98222 33445");
-        User recTcs = new User("Rajesh Nair (TCS Campus Connect)", "tcs.recruiter@tcs.com", "recruiter123", "RECRUITER", "+91 98333 44556");
+        // 1. Create Users (BCrypt encrypted passwords)
 
-        User uArjun = new User("Arjun Sharma", "arjun.sharma@student.edu", "student123", "STUDENT", "+91 91234 56789");
-        User uPriya = new User("Priya Patel", "priya.patel@student.edu", "student123", "STUDENT", "+91 92345 67890");
-        User uRohit = new User("Rohit Verma", "rohit.verma@student.edu", "student123", "STUDENT", "+91 93456 78901");
-        User uSneha = new User("Sneha Reddy", "sneha.reddy@student.edu", "student123", "STUDENT", "+91 94567 89012");
-        User uVikram = new User("Vikram Singh", "vikram.singh@student.edu", "student123", "STUDENT", "+91 95678 90123");
-        User uAnanya = new User("Ananya Iyer", "ananya.iyer@student.edu", "student123", "STUDENT", "+91 96789 01234");
+        User admin = new User(
+                "Dr. Ramesh Sharma (TPO)",
+                "admin@placement.edu",
+                passwordEncoder.encode("admin123"),
+                "ADMIN",
+                "+91 98765 43210"
+        );
 
-        userRepository.saveAll(List.of(admin, recGoogle, recMsft, recTcs, uArjun, uPriya, uRohit, uSneha, uVikram, uAnanya));
+        User recGoogle = new User(
+                "Siddharth Roy (Google Talent Lead)",
+                "google.recruiter@google.com",
+                passwordEncoder.encode("recruiter123"),
+                "RECRUITER",
+                "+91 98111 22334"
+        );
+
+        User recMsft = new User(
+                "Kavita Mehta (Microsoft Recruiting)",
+                "microsoft.recruiter@microsoft.com",
+                passwordEncoder.encode("recruiter123"),
+                "RECRUITER",
+                "+91 98222 33445"
+        );
+
+        User recTcs = new User(
+                "Rajesh Nair (TCS Campus Connect)",
+                "tcs.recruiter@tcs.com",
+                passwordEncoder.encode("recruiter123"),
+                "RECRUITER",
+                "+91 98333 44556"
+        );
+
+        User uArjun = new User(
+                "Arjun Sharma",
+                "arjun.sharma@student.edu",
+                passwordEncoder.encode("student123"),
+                "STUDENT",
+                "+91 91234 56789"
+        );
+
+        User uPriya = new User(
+                "Priya Patel",
+                "priya.patel@student.edu",
+                passwordEncoder.encode("student123"),
+                "STUDENT",
+                "+91 92345 67890"
+        );
+
+        User uRohit = new User(
+                "Rohit Verma",
+                "rohit.verma@student.edu",
+                passwordEncoder.encode("student123"),
+                "STUDENT",
+                "+91 93456 78901"
+        );
+
+        User uSneha = new User(
+                "Sneha Reddy",
+                "sneha.reddy@student.edu",
+                passwordEncoder.encode("student123"),
+                "STUDENT",
+                "+91 94567 89012"
+        );
+
+        User uVikram = new User(
+                "Vikram Singh",
+                "vikram.singh@student.edu",
+                passwordEncoder.encode("student123"),
+                "STUDENT",
+                "+91 95678 90123"
+        );
+
+        User uAnanya = new User(
+                "Ananya Iyer",
+                "ananya.iyer@student.edu",
+                passwordEncoder.encode("student123"),
+                "STUDENT",
+                "+91 96789 01234"
+        );
+
+        userRepository.saveAll(List.of(
+                admin, recGoogle, recMsft, recTcs,
+                uArjun, uPriya, uRohit, uSneha, uVikram, uAnanya
+        ));
 
         // 2. Create Companies
         Company google = new Company(

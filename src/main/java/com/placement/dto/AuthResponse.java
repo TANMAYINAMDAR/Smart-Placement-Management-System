@@ -10,6 +10,7 @@ public class AuthResponse {
     private Long studentId;
     private Long companyId;
     private String message;
+    private String token;
 
     public AuthResponse() {
     }
@@ -87,5 +88,12 @@ public class AuthResponse {
 
     public void setMessage(String message) {
         this.message = message;
+    }
+    public String getToken() {
+        return token;
+    }
+
+    public void setToken(String token) {
+        this.token = token;
     }
 }

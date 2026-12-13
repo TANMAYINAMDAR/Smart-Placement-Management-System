@@ -34,3 +34,14 @@ build/
 ### OS Files ###
 .DS_Store
 Thumbs.db
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+
+# Local database backups
+*.sql
+*.dump
