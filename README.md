@@ -1,266 +1,245 @@
 # Smart Placement Management System
 
-A full-stack, enterprise-grade campus placement and recruitment portal built with **Java**, **Spring Boot**, **MySQL**, **RESTful APIs**, and modern **vanilla JavaScript / HTML5 / CSS3**.
+A full-stack placement management platform designed to streamline campus recruitment by connecting students, recruiters, and placement administrators through a centralized system.
 
----
+Built using **Java, Spring Boot, MySQL, REST APIs, and JavaScript**, the application supports job management, student applications, eligibility screening, skill matching, and recruitment workflows.
 
-## 🚀 Key Highlights & Capabilities
+## Key Features
 
-- **Automated Eligibility Screening Engine**: Multi-dimensional evaluation checking academic thresholds (minimum CGPA), departmental eligibility (with wildcard support for `"All Branches"`), and technical skill prerequisites.
-- **Intelligent Job-Matching & Ranking**: Tokenized skill normalization with synonym mapping (e.g. `k8s` → `kubernetes`, `springboot` → `spring boot`), computing match percentages, identifying skill gaps, assigning compatibility badges (`HIGH_MATCH`, `MEDIUM_MATCH`, `LOW_MATCH`), and ranking jobs for students and applicants for recruiters.
-- **Role-Based Portals**:
-  - **Student Portal**: Profile management, personalized job recommendations with match breakdowns, one-click eligibility checks, direct job applications, online technical assessment test-taker, and interview tracking.
-  - **Recruiter Portal**: Post and manage job requisitions, view ranked applicants sorted by match percentage, schedule multi-round interviews (online/in-person), and update candidate hiring stages.
-  - **TPO Placement Admin Dashboard**: Real-time KPI analytics (placement rate, highest/average packages, branch-wise placements), student directory filtering, application pipeline monitoring, and one-click data re-seeding.
-- **Built-in MCQ Assessment Engine**: Technical and aptitude tests linked to job postings, timed online test-taking, automatic score evaluation, and pass/fail recording in candidate records.
-- **Interactive Multi-round Interview Scheduling**: Support for online meeting links (Google Meet, Zoom, Teams) or campus venues, interviewer assignment, structured feedback, and round outcomes.
+### Student Portal
+- Student registration and authentication.
+- Student profile management.
+- Browse available job opportunities.
+- Apply for jobs.
+- Automated eligibility screening.
+- Skill matching and compatibility scores.
+- Track application status.
 
----
+### Recruiter Portal
+- Recruiter authentication.
+- Manage company and job information.
+- View applications for job postings.
+- Evaluate candidate applications.
+- Update application statuses.
+- Access ranked applicant information.
 
-## 🛠️ Technology Stack
+### Placement Administrator
+- Administrative access to placement operations.
+- Manage placement-related information.
+- View placement analytics and statistics.
+- Monitor recruitment activities.
 
-| Layer | Technology | Details |
-|---|---|---|
-| **Backend Framework** | Java 24, Spring Boot | Spring MVC, Spring Data JPA, Hibernate ORM |
-| **Persistence** | MySQL 8.0 | InnoDB engine, relational integrity, foreign keys, schema auto-migration |
-| **Architecture** | RESTful Micro-architecture | Controller-Service-Repository DTO pattern, separation of concerns |
-| **Frontend** | HTML5, Modern CSS3, JavaScript (ES6+) | Glassmorphism design system, responsive UI, zero external heavy frontend frameworks |
-| **Testing** | JUnit 5, Mockito | Unit tests for eligibility screening and ranking logic |
-| **Build & Tooling** | Apache Maven | Maven Wrapper (`mvnw`), executable fat JAR packaging |
+### Automated Screening and Matching
+- CGPA-based eligibility evaluation.
+- Department and branch eligibility checks.
+- Technical skill matching.
+- Identification of missing skills.
+- Candidate compatibility scoring.
 
----
+### Authentication and Security
+- JWT-based authentication.
+- Role-based authorization for students, recruiters, and administrators.
+- Password hashing using BCrypt.
+- Protected REST API endpoints.
+- Ownership checks for student applications.
 
-## 🏛️ System Architecture
+## Technology Stack
 
-```
-┌────────────────────────────────────────────────────────────────────────┐
-│                        Modern Frontend Web Client                      │
-│      (HTML5 / Responsive CSS3 / Vanilla ES6 Modular JavaScript)       │
-├──────────────────┬───────────────────────┬─────────────────────────────┤
-│  Student Portal  │   Recruiter Portal    │   TPO Admin Analytics Portal│
-└─────────┬────────┴───────────┬───────────┴──────────────┬──────────────┘
-          │                    │                          │
-          ▼                    ▼                          ▼
-┌────────────────────────────────────────────────────────────────────────┐
-│                        Spring Boot REST API Layer                      │
-│  AuthController │ JobController │ StudentController │ AdminController  │
-│  EligibilityCtrl│ AppController │ TestController    │ InterviewCtrl    │
-├────────────────────────────────────────────────────────────────────────┤
-│                           Core Service Layer                           │
-│  ┌─────────────────────────┐         ┌──────────────────────────────┐  │
-│  │ EligibilityService      │         │ JobMatchingService           │  │
-│  │ - CGPA evaluation       │         │ - Normalized skill parsing   │  │
-│  │ - Branch wildcard check │         │ - Match % calculation        │  │
-│  │ - Skill gap detection   │         │ - Applicant / Job ranking    │  │
-│  └─────────────────────────┘         └──────────────────────────────┘  │
-│  ApplicationService │ InterviewService │ TestService │ AdminService    │
-├────────────────────────────────────────────────────────────────────────┤
-│                      Spring Data JPA Repositories                      │
-│  UserRepository │ StudentRepository │ JobRepository │ AppRepository    │
-│  TestRepository │ QuestionRepository│ AttemptRepo   │ InterviewRepo    │
-├────────────────────────────────────────────────────────────────────────┤
-│                           MySQL Database                               │
-│  users | students | companies | jobs | applications | tests | attempts │
-└────────────────────────────────────────────────────────────────────────┘
-```
+| Layer | Technologies |
+|---|---|
+| Backend | Java 17, Spring Boot |
+| Backend Architecture | Spring MVC, Spring Data JPA |
+| Database | MySQL 8 |
+| ORM | Hibernate |
+| API | REST APIs |
+| Authentication | Spring Security, JWT |
+| Password Security | BCrypt |
+| Frontend | HTML5, CSS3, JavaScript |
+| Build Tool | Apache Maven |
+| Development Environment | IntelliJ IDEA |
 
----
+## System Architecture
 
-## 🗄️ Relational Database Schema
+The application follows a layered architecture:
 
-```mermaid
-erDiagram
-    USERS ||--o| STUDENTS : "has profile"
-    USERS ||--o| COMPANIES : "manages"
-    COMPANIES ||--o{ JOBS : "posts"
-    STUDENTS ||--o{ APPLICATIONS : "submits"
-    JOBS ||--o{ APPLICATIONS : "receives"
-    JOBS ||--o{ TEST_ASSESSMENTS : "has"
-    TEST_ASSESSMENTS ||--o{ TEST_QUESTIONS : "contains"
-    STUDENTS ||--o{ TEST_ATTEMPTS : "takes"
-    TEST_ASSESSMENTS ||--o{ TEST_ATTEMPTS : "evaluates"
-    APPLICATIONS ||--o{ INTERVIEWS : "schedules"
-
-    USERS {
-        bigint id PK
-        varchar email UK
-        varchar password
-        varchar name
-        varchar role
-        varchar phone
-    }
-    STUDENTS {
-        bigint id PK
-        bigint user_id FK
-        varchar roll_number UK
-        varchar branch
-        double cgpa
-        double tenth_percentage
-        double twelfth_percentage
-        int graduation_year
-        text skills
-        varchar placement_status
-        double package_lpa
-        varchar selected_company
-    }
-    COMPANIES {
-        bigint id PK
-        bigint user_id FK
-        varchar name
-        varchar industry
-        varchar location
-        varchar website
-        varchar recruiter_email
-    }
-    JOBS {
-        bigint id PK
-        bigint company_id FK
-        varchar title
-        varchar job_type
-        double salary
-        double minimum_cgpa
-        text eligible_branches
-        text required_skills
-        date application_deadline
-        boolean active
-    }
-    APPLICATIONS {
-        bigint id PK
-        bigint student_id FK
-        bigint job_id FK
-        varchar status
-        double match_score
-        boolean is_eligible
-        date applied_date
-    }
-    INTERVIEWS {
-        bigint id PK
-        bigint application_id FK
-        varchar round_name
-        date interview_date
-        time interview_time
-        varchar mode
-        varchar meeting_link_or_venue
-        varchar status
-        varchar result
-    }
+```text
+             Frontend
+        HTML / CSS / JavaScript
+                  |
+                  v
+           REST API Layer
+             Controllers
+                  |
+                  v
+            Service Layer
+       Business Logic and Validation
+                  |
+                  v
+          Repository Layer
+           Spring Data JPA
+                  |
+                  v
+             MySQL DB
 ```
 
----
+### Main Backend Packages
 
-## 🔑 Demo User Accounts
+```text
+com.placement
+|
+|-- config
+|-- controller
+|-- dto
+|-- exception
+|-- model
+|-- repository
+|-- security
+|-- service
+```
 
-The database comes pre-seeded with sample data across all roles:
+## Database
 
-| Role | Name | Email | Password | Details |
-|---|---|---|---|---|
-| **Placement Admin (TPO)** | Dr. Rajesh Verma | `admin@placement.edu` | `admin123` | Full administrative & analytics access |
-| **Recruiter (Google)** | Sundar V. | `google.recruiter@google.com` | `recruiter123` | Backend SDE & Cloud roles |
-| **Recruiter (Microsoft)** | Satya N. | `microsoft.recruiter@microsoft.com` | `recruiter123` | Frontend UI/UX role |
-| **Recruiter (TCS)** | Rajesh G. | `tcs.recruiter@tcs.com` | `recruiter123` | Associate Software Engineer role |
-| **Student** | Priya Patel | `priya.patel@student.edu` | `student123` | IT branch, 8.6 CGPA, Java/Spring Boot/AWS |
-| **Student** | Arjun Sharma | `arjun.sharma@student.edu` | `student123` | CS branch, 9.2 CGPA, Placed at Google (24.5 LPA) |
-| **Student** | Sneha Reddy | `sneha.reddy@student.edu` | `student123` | CS branch, 8.9 CGPA, Placed at Microsoft (21 LPA) |
-| **Student** | Rohit Verma | `rohit.verma@student.edu` | `student123` | ECE branch, 7.4 CGPA, Embedded C/Linux |
-| **Student** | Vikram Singh | `vikram.singh@student.edu` | `student123` | ME branch, 6.8 CGPA, CAD/Python |
-| **Student** | Ananya Iyer | `ananya.iyer@student.edu` | `student123` | CS branch, 8.2 CGPA, Microservices/Java |
+The application uses MySQL with relational entities including:
 
----
+- Users
+- Students
+- Companies
+- Jobs
+- Applications
+- Tests
+- Test Questions
+- Test Attempts
+- Interviews
 
-## 📡 RESTful API Documentation
+The application uses Spring Data JPA and Hibernate for database operations.
 
-### 1. Authentication (`/api/auth`)
-- `POST /api/auth/login` — Authenticate user and return role token details.
-- `POST /api/auth/register` — Register student or recruiter account with role-specific profile records.
-- `GET /api/auth/profile/{userId}` — Retrieve authenticated profile.
+Sample data is initialized through the application's data initializer.
 
-### 2. Jobs (`/api/jobs`)
-- `GET /api/jobs` — Retrieve active job listings (supports `?search=query` and `?activeOnly=true`).
-- `GET /api/jobs/{id}` — Job details with company metadata.
-- `GET /api/jobs/recruiter/{email}` — Retrieve jobs posted by a specific recruiter.
-- `GET /api/jobs/{id}/ranked-applicants` — Intelligent applicant leaderboard sorted by match score %.
-- `POST /api/jobs` — Post a new job posting.
-- `PUT /api/jobs/{id}` — Update job details.
-- `DELETE /api/jobs/{id}` — Soft delete or remove job.
-
-### 3. Students & Eligibility (`/api/students` & `/api/eligibility`)
-- `GET /api/students` — Retrieve student directory with optional `?branch=` and `?status=` filters.
-- `GET /api/students/{id}` — Fetch student profile by ID.
-- `GET /api/students/{id}/recommendations` — Fetch personalized job recommendations ranked by match score.
-- `PUT /api/students/{id}` — Update student profile, CGPA, and skill list.
-- `GET /api/eligibility/check?studentId={id}&jobId={id}` — Multi-criteria eligibility assessment (CGPA, branch, skills).
-- `GET /api/eligibility/match?studentId={id}&jobId={id}` — Detailed skill match analysis (matched skills, missing skill gaps, match %).
-
-### 4. Applications (`/api/applications`)
-- `GET /api/applications` — List all applications.
-- `GET /api/applications/student/{studentId}` — Track personal application statuses.
-- `GET /api/applications/job/{jobId}` — View all applicants for a job posting.
-- `POST /api/applications` — Submit application (automatically performs eligibility check and attaches match score).
-- `PUT /api/applications/{id}/status` — Update candidate status (`APPLIED` → `SHORTLISTED` → `TEST_SCHEDULED` → `INTERVIEW_SCHEDULED` → `SELECTED` / `REJECTED`).
-
-### 5. Assessments & Tests (`/api/tests`)
-- `GET /api/tests` — List available technical assessments.
-- `GET /api/tests/{id}` — Retrieve test details and question bank.
-- `POST /api/tests/{id}/submit` — Submit MCQ responses; computes score, pass/fail status, and creates attempt record.
-- `GET /api/tests/attempts/student/{studentId}` — Retrieve student test attempt history.
-
-### 6. Interviews (`/api/interviews`)
-- `GET /api/interviews/student/{studentId}` — View scheduled interviews for a student.
-- `GET /api/interviews/recruiter/{email}` — View interviews scheduled by recruiter.
-- `POST /api/interviews` — Schedule a new interview round (date, time, mode, meeting link / venue, round name).
-- `PUT /api/interviews/{id}/result` — Record interview evaluation outcome (`SELECTED`, `REJECTED`, `NEXT_ROUND_RECOMMENDED`).
-
-### 7. Placement Admin Analytics (`/api/admin`)
-- `GET /api/admin/stats` — High-level KPI statistics (placement rate, avg/max package, branch distribution, pipeline counts).
-- `POST /api/admin/reseed` — Reset and repopulate database with fresh sample data.
-
----
-
-## 🏃‍♂️ How to Run the Application
+## Getting Started
 
 ### Prerequisites
-- **Java Development Kit (JDK)**: Version 17+ (Java 24 verified)
-- **MySQL Server**: Running on `localhost:3306` with database `placement_db`
 
-### 1. Database Configuration
-Ensure MySQL has the database created:
+Install the following:
+
+- JDK 17 or later
+- MySQL Server 8 or compatible version
+- IntelliJ IDEA or another Java IDE
+- Git
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/TANMAYINAMDAR/Smart-Placement-Management-System.git
+
+cd Smart-Placement-Management-System
+```
+
+### 2. Create the Database
+
+Open MySQL Workbench and execute:
+
 ```sql
-CREATE DATABASE IF NOT EXISTS placement_db;
-```
-Configure your credentials in `src/main/resources/application.properties` if different:
-```properties
-spring.datasource.url=jdbc:mysql://localhost:3306/placement_db?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
-spring.datasource.username=root
-spring.datasource.password=YourPassword
+CREATE DATABASE placement_db;
 ```
 
-### 2. Build and Run
-Using the included Maven wrapper:
-```bash
-# Compile and package
-./mvnw.cmd clean package -DskipTests
+### 3. Configure Environment Variables
 
-# Run the executable jar
-java -jar target/placement-system-1.0.0.jar
-```
-Or directly via Maven:
-```bash
-./mvnw.cmd spring-boot:run
+The application expects the following environment variables:
+
+| Variable | Description |
+|---|---|
+| DB_PASSWORD | MySQL database password |
+| JWT_SECRET | Secret key used for signing JWT tokens |
+
+Set these variables in your IDE run configuration or terminal.
+
+Do not commit actual credentials or JWT secrets to GitHub.
+
+### 4. Run the Application
+
+On Windows PowerShell, configure your environment variables:
+
+```powershell
+$env:DB_PASSWORD="YOUR_MYSQL_PASSWORD"
+$env:JWT_SECRET="YOUR_RANDOM_SECRET_AT_LEAST_32_CHARACTERS"
 ```
 
-### 3. Open in Browser
-Visit:
+Run the Spring Boot application:
+
+```powershell
+.\mvnw.cmd spring-boot:run
 ```
+
+Alternatively, run the main application class:
+
+`SmartPlacementManagementSystemApplication.java`
+
+### 5. Access the Application
+
+Open your browser:
+
+```text
 http://localhost:8080
 ```
-- Click **"Sign In"** and use the **Demo Quick-Fill Buttons** (Student, Recruiter, Admin) to explore any role with one click!
 
----
+The backend REST API runs on port 8080.
 
-## 🧪 Automated Tests
-Run unit tests verifying the Eligibility and Matching algorithms:
-```bash
-./mvnw.cmd test
+## API Overview
+
+The application exposes REST endpoints for the following modules:
+
+| Module | Base Endpoint |
+|---|---|
+| Authentication | `/api/auth` |
+| Students | `/api/students` |
+| Companies | `/api/companies` |
+| Jobs | `/api/jobs` |
+| Applications | `/api/applications` |
+| Eligibility | `/api/eligibility` |
+| Tests | `/api/tests` |
+| Interviews | `/api/interviews` |
+| Administration | `/api/admin` |
+
+Example application endpoints:
+
+```text
+POST   /api/auth/login
+POST   /api/auth/register
+
+GET    /api/jobs
+GET    /api/jobs/{id}
+POST   /api/jobs
+
+POST   /api/applications/apply
+GET    /api/applications/student/{studentId}
+GET    /api/applications/job/{jobId}
+PUT    /api/applications/{id}/status
 ```
-- `EligibilityServiceTest`: Tests CGPA boundaries, branch filtering, wildcard `"All Branches"`, and skill matching thresholds.
-- `JobMatchingServiceTest`: Tests token normalization, match percentage calculations, skill gap identification, and sorting order.
+
+Protected endpoints require a valid JWT in the Authorization header:
+
+```text
+Authorization: Bearer <your-jwt-token>
+```
+
+## Project Status
+
+The application has a working Spring Boot backend, MySQL integration, JWT authentication, role-based authorization, and application ownership checks.
+
+Postman testing has verified student application submission and protection against accessing another student's applications. Further recruiter and administrator security testing is planned.
+
+## Future Enhancements
+
+- Complete recruiter ownership testing.
+- Expand automated unit and integration tests.
+- Improve API documentation with Swagger/OpenAPI.
+- Add deployment support.
+- Enhance frontend dashboards and reporting.
+
+## Author
+
+**Tanmay Inamdar**
+
+GitHub: [TANMAYINAMDAR](https://github.com/TANMAYINAMDAR)
+
+Project Repository: [Smart Placement Management System](https://github.com/TANMAYINAMDAR/Smart-Placement-Management-System)
